@@ -1,34 +1,21 @@
 class Solution {
 public:
-    int mod = 1e9+7;
     int concatenatedBinary(int n) {
+        long long ans = 0;
+        const int mod = 1e9 + 7;
 
-        string str = "";
-        for(int i = 1; i<=n; i++){
-            str += decimalToBinary(i);
-        }
-        long long ans = binaryToDecimal(str);
-        return ans%mod;
-    }
-    string decimalToBinary(int n) {
-        if (n == 0) return "0";
+        for (int i = 1; i <= n; i++) {
+            int bits = 0;
+            int x = i;
 
-        string binary = "";
-        while (n > 0) {
-            binary += (n % 2) + '0';
-            n /= 2;
+            while (x) {
+                bits++;
+                x >>= 1;
+            }
+
+            ans = ((ans << bits) + i) % mod;
         }
 
-        reverse(binary.begin(), binary.end());
-        return binary;
-    }
-    int binaryToDecimal(string binary) {
-        int decimal = 0;
-
-        for (char bit : binary) {
-            decimal = (decimal * 2 + (bit - '0'))%mod;
-        }
-
-        return decimal%mod;
+        return ans;
     }
 };
